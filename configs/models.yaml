@@ -1,0 +1,29 @@
+# Every backend speaks the OpenAI chat API, so adding a model is one entry here.
+# Costs are USD per million tokens. Copy them from the provider's pricing page
+# on the day you run, and leave null if unknown: reported cost is then null,
+# never a guess.
+
+models:
+  groq-llama-70b:
+    base_url: https://api.groq.com/openai/v1
+    model: llama-3.3-70b-versatile
+    api_key_env: GROQ_API_KEY
+    input_cost_per_mtok: null
+    output_cost_per_mtok: null
+
+  groq-judge:
+    base_url: https://api.groq.com/openai/v1
+    model: openai/gpt-oss-120b
+    api_key_env: GROQ_API_KEY
+    input_cost_per_mtok: null
+    output_cost_per_mtok: null
+    temperature: 0
+
+  # Stage 3: your LoRA fine-tune served by vLLM (see serve/README.md).
+  # Cost here is your GPU's hourly price divided by measured throughput.
+  local-finetuned-3b:
+    base_url: http://localhost:8000/v1
+    model: lessonplan-ng-3b
+    api_key_env: VLLM_API_KEY
+    input_cost_per_mtok: null
+    output_cost_per_mtok: null

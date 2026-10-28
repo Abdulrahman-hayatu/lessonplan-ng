@@ -1,0 +1,2 @@
+request_id,model,rater_id,curriculum_alignment,objectives_quality,age_appropriateness,factual_accuracy,local_relevance,assessment_quality,usability,comments
+bsc-jss1-001,groq-llama-70b,T01,,,,,,,,

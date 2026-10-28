@@ -1,0 +1,54 @@
+# Scoring rubric shared by the LLM judge and teacher raters.
+# Change it only between experiments, and bump the version when you do:
+# scores from different rubric versions are not comparable.
+version: 1
+
+criteria:
+  curriculum_alignment:
+    question: Does the plan teach the requested topic at the depth the NERDC scheme of work expects for this class?
+    anchors:
+      1: Off-topic or a different topic.
+      3: On-topic but misses or adds major content for this class.
+      5: Matches the scheme of work for this topic and class.
+
+  objectives_quality:
+    question: Are the objectives specific and measurable ("pupils will be able to...")?
+    anchors:
+      1: Vague or missing.
+      3: Mostly clear; some are not measurable.
+      5: All specific, measurable and achievable in the lesson.
+
+  age_appropriateness:
+    question: Are the language, activities and examples right for the class level?
+    anchors:
+      1: Clearly too advanced or too basic.
+      3: Mostly suitable with some mismatched parts.
+      5: Well matched throughout.
+
+  factual_accuracy:
+    question: Is every fact, definition, worked example and answer correct?
+    anchors:
+      1: Contains a serious error a pupil would learn.
+      3: Minor errors or imprecise wording.
+      5: No errors found.
+
+  local_relevance:
+    question: Does it use examples, names and contexts familiar to Nigerian pupils?
+    anchors:
+      1: Generic or foreign examples only.
+      3: Some local examples.
+      5: Consistently grounded in Nigerian contexts.
+
+  assessment_quality:
+    question: Do the assessment questions check the stated objectives?
+    anchors:
+      1: Unrelated to the objectives.
+      3: Cover some objectives, or only recall.
+      5: Cover every objective at the right level.
+
+  usability:
+    question: Could a teacher use this tomorrow with little or no editing?
+    anchors:
+      1: Needs rewriting.
+      3: Usable after moderate edits.
+      5: Ready to use as is.
