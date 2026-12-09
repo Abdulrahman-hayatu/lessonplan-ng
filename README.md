@@ -52,6 +52,10 @@ Details and "done when" criteria for each stage: [PLAN.md](PLAN.md).
 pip install -e ".[dev]"
 pytest
 
+# Stage 1: validate and split the eval set
+python scripts/validate_eval_set.py
+python scripts/split_eval_set.py   # creates eval/requests_dev.jsonl, eval/requests_test.jsonl
+
 cp .env.example .env          # add GROQ_API_KEY
 export $(cat .env | xargs)    # Windows PowerShell: set the variable manually
 
@@ -79,8 +83,14 @@ src/lessonplan/
   compare_judge.py  CLI: judge vs teacher agreement
 eval/
   requests.jsonl    eval set (6 seeds; stage 1 grows it to 150+)
+  requests_dev.jsonl    dev split (tune prompts here)
+  requests_test.jsonl   test split (touch only for final numbers)
+  split_info.json       split seed and coverage counts
   rubric.yaml       7 criteria with anchors, shared by judge and teachers
   human_ratings/    teacher rating template
+scripts/
+  validate_eval_set.py    schema, uniqueness, coverage checks
+  split_eval_set.py       stratified dev/test split by subject × grade
 configs/models.yaml every backend in one place
 api/main.py         FastAPI service
 finetune/           stage 3 plan

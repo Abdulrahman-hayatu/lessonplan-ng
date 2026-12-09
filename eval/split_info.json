@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "dev_fraction": 0.7,
+  "n_total": 6,
+  "n_dev": 6,
+  "n_test": 0,
+  "dev_subject_grade_counts": {
+    "Basic Science/JSS1": 1,
+    "Mathematics/Primary 4": 1,
+    "English Language/SS1": 1,
+    "Civic Education/JSS2": 1,
+    "Biology/SS2": 1,
+    "Agricultural Science/JSS3": 1
+  },
+  "test_subject_grade_counts": {
+    "Basic Science/JSS1": 0,
+    "Mathematics/Primary 4": 0,
+    "English Language/SS1": 0,
+    "Civic Education/JSS2": 0,
+    "Biology/SS2": 0,
+    "Agricultural Science/JSS3": 0
+  }
+}
